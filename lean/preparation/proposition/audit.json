@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is available and there is no terminal index. The codomain includes letters zero and four, and a witness may use a proper subset.",
+      "clause": "infinite_word",
+      "conclusion": "The statement asks whether one word over this alphabet avoids the specified squares at every position. This declaration binds that candidate witness.",
+      "definitions": "Nat models one-sided indices and Fin 5 models the five letters in their usual linear order. Any ordered alphabet of size five can be relabelled by rank.",
+      "dependencies": "Nat and Fin come from the Lean environment. Relabelling by an order isomorphism preserves comparisons and least-letter ties throughout the recursion.",
+      "hypotheses": "The order is the ordinary order of Fin 5. A word is a total function and the source imposes no surjectivity requirement on the letters it uses.",
+      "nonvacuity": "The function space is inhabited, for example by the constant zero word. The avoidance property still has to be satisfied by the same word at all windows.",
+      "quantifiers": "The existential quantifier binds a single word outside both natural-number quantifiers. Its domain has an entry at every nonnegative position.",
+      "scope_and_credit": "Shibata, Mieno, Köppl and Inenaga give the size-five open cell in Table 1. The Lean witness type formalizes the one-sided word in that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first factor ends at i+h−1 and the second begins at i+h. The first tested window starts at i=0 and can have h=3, with endpoints 0, 3 and 6.",
+      "clause": "adjacent_factors",
+      "conclusion": "The target compares the Cartesian-tree shapes of the two adjacent length-h factors, which together form one contiguous factor of total length 2h.",
+      "definitions": "List.ofFn collects the letters in increasing offset order. The two windows are the half-open intervals [i,i+h) and [i+h,i+2h) from the paper’s indexing convention.",
+      "dependencies": "This uses Nat addition, finite indices and List.ofFn from the Lean environment. Section 2 of the paper supplies the mathematical convention for taking factors.",
+      "hypotheses": "Both factor calls use the same h and the second starts at i+h. The total word supplies all values needed at arbitrarily large natural-number indices.",
+      "nonvacuity": "At h=3, Fin h contains offsets zero, one and two, so both factors contain exactly three letters. Actual words supply those letters at every start.",
+      "quantifiers": "For each natural-number start i and half-length h the first factor enumerates every j with 0 ≤ j < h. The second factor uses the same offsets from i+h.",
+      "scope_and_credit": "The half-open notation comes from Shibata et al., p. 3, §2. The Lean code specifies the order and both endpoints of each factor through its offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list gives the empty shape. A singleton gives a node with two empty children. Each child list is strictly shorter and starts with sufficient fuel when the parent does.",
+      "clause": "cartesian_shape",
+      "conclusion": "Two factors match exactly when their rooted ordered binary shapes coincide. The constructor records the positions of the children through the ordered pair of subtrees.",
+      "definitions": "The fold computes a minimum, idxOf selects its first occurrence, and the node constructor records the prefix as the left child and the suffix as the right child.",
+      "dependencies": "The wrapper uses word.length as fuel. For nonempty input with fuel at least its length, one decrement preserves that bound on both child lists until each empty base case.",
+      "hypotheses": "Letter comparisons use the ordinary Fin 5 order. Equal minima are resolved by position and the alphabet values are used only for constructing the shape.",
+      "nonvacuity": "The factors aba and baa have different Cartesian-root positions in the order a<b. This illustrates that the shape comparison can distinguish length-three factors.",
+      "quantifiers": "Each shape call processes one finite factor. Each nonempty sublist has a first occurrence of its least letter and the recursion processes both sides of that index.",
+      "scope_and_credit": "Park, Amir, Landau and Park supply Cartesian-tree matching through reference [8]. The paper’s example aacbaccba and the frozen tree code agree on the leftmost tie convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Half-length three is included. Half-lengths zero, one and two impose no avoidance conditions. Both starts i=0 and arbitrarily large i are included.",
+      "clause": "threshold_and_avoidance",
+      "conclusion": "The conclusion is a shape inequality on every admitted window. Asserting it for all starts excludes every Cartesian-tree square of total length at least six.",
+      "definitions": "A Cartesian-tree square consists of consecutive factors of identical length with identical ordered tree shapes. Its total length is twice the common half-length.",
+      "dependencies": "Natural-number counting gives 2h ≥ 6 exactly for h ≥ 3. The predicate uses the local factor and shape definitions and ordinary propositional inequality.",
+      "hypotheses": "The only numerical premise for a window is 3 ≤ h, which puts the total length at least six as required by the ℓ=3 column and §2.",
+      "nonvacuity": "The premise holds for h=3. For a constant word both length-three factors have the same shape, so even the window at i=0 rules out that candidate.",
+      "quantifiers": "For the chosen word, Lean quantifies every natural start and every natural half-length, with the same lower bound applied to all starts.",
+      "scope_and_credit": "The window cutoff is the definition in Shibata et al., p. 3, §2, applied to the Cartesian-tree column headed by threshold three in Table 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary theorem starts at half-length four and leaves three untreated. A ternary witness at half-length threshold three transfers by an increasing embedding of alphabets.",
+      "clause": "open_cell_and_direction",
+      "conclusion": "A witness establishes infinitude for the five-letter cell. A proof of the negation settles the open question in the negative on the same fixed domain and cutoff.",
+      "definitions": "The authors’ infinity symbol means existence of an infinite square-free word under the indexed equivalence and threshold. The target specializes these indices to five and three.",
+      "dependencies": "The Lean entry is a direct alias of the local target and imports only Mathlib. The conditional ternary implication follows because order-preserving embeddings preserve every Cartesian-root position.",
+      "hypotheses": "The cell uses a linearly ordered alphabet of size five and the cutoff from Section 2. The ternary conjecture supplies a conditional implication through an increasing alphabet inclusion.",
+      "nonvacuity": "Table 1 marks this case with a question mark and Table 2 records a conjectural route to infinitude. The positive proposition has no premise assuming that conjecture.",
+      "quantifiers": "The registered entry exposes the positive existential proposition. A disproof would entail that every quinary word has some start and some half-length at least three with equal shapes.",
+      "scope_and_credit": "Attribute the open quinary cell and the experimental ternary prediction to Shibata, Mieno, Köppl and Inenaga. Attribute the matching definition to Park, Amir, Landau and Park.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98a9535f261a2d8629ee578f8ca6b06793de7def1a451151bee0319ad0e3e5f4",
+  "repository": "lean4human/L4H-20261210-091512-0678-ShibataCTSquareFreeSigma5Half3",
+  "reviewer_operation": "site-review-psxaq0oWn9VIfVjpqfx_pu0bzL57uwxm8Rv1zld2zxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Table 1 and its caption identify the open existence cell at alphabet size five and threshold three. Section 2 supplies zero-based factors and total length at least twice the threshold. Reference [8] supplies Cartesian-tree matching and Table 2 gives an example consistent with the first-minimum convention. The clauses cover the word domain, both adjacent factors, shape construction, the complete window quantifiers and inequality, and the positive existence direction. Table 2 marks ternary infinitude as experimental conjecture. Increasing alphabet inclusion explains the quinary dash and the frozen Lean target leaves that existence assertion to be settled.",
+  "source_digest": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a",
+  "target_id": "proposition"
+}

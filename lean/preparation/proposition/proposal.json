@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a one-sided infinite word over a five-letter ordered alphabet",
+      "id": "infinite_word",
+      "lean_fragment": "∃ w : Nat → Fin 5,\n    ∀ i h : Nat, 3 ≤ h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $w[a..b)$ consists of the letters at indices $a,\\ldots,b-1$.",
+      "id": "adjacent_factors",
+      "lean_fragment": "List.ofFn (fun j : Fin h => w (i + j.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty factor, form its Cartesian tree by taking the leftmost occurrence of a minimum letter as the root and recursively taking the prefix and suffix on either side as the left and right subtrees. The empty factor gives the empty tree. Let $\\operatorname{CT}$ retain the rooted ordered tree shape and discard the letters.",
+      "id": "cartesian_shape",
+      "lean_fragment": "let root := word.idxOf (rest.foldl min first)\n      .node (ShibataCTSquareFreeSigma5Half3_shapeAux fuel (word.take root))\n        (ShibataCTSquareFreeSigma5Half3_shapeAux fuel (word.drop (root + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists w:\\mathbb{N}\\to\\Sigma_5,\\quad\n\\forall i,h\\in\\mathbb{N},\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne \\operatorname{CT}(w[i+h..i+2h)).",
+      "id": "threshold_and_avoidance",
+      "lean_fragment": "∀ i h : Nat, 3 ≤ h →\n      ShibataCTSquareFreeSigma5Half3_shape (ShibataCTSquareFreeSigma5Half3_factor w i h) ≠ ShibataCTSquareFreeSigma5Half3_shape (ShibataCTSquareFreeSigma5Half3_factor w (i + h) h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table 1 explicitly marks the Cartesian-tree case at $\\sigma=5$, $\\ell=3$ as open. The dash at the same position in Table 2 inherits the prediction from the waved infinity at $\\sigma=3$, $\\ell=3$, which the caption describes as conjectural on the basis of experiments.",
+      "id": "open_cell_and_direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ShibataCTSquareFreeSigma5Half3_target",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab15ec50c708422c2f7291b84931d6819e7b3564",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the five-letter existence question using two adjacent finite windows and equality of rooted ordered tree shapes. It makes the leftmost-minimum convention and the inclusive half-length cutoff explicit.",
+      "credit": "Hiroki Shibata, Takuya Mieno, Dominik Köppl and Shunsuke Inenaga mark the case open in their Table 1. Sung Gwan Park, Amihood Amir, Gad M. Landau and Kunsoo Park introduced Cartesian-tree matching in CPM 2019.",
+      "motivation": "The question asks whether five ordered letters suffice for one infinite word to avoid every Cartesian-tree square of total length at least six.",
+      "statement": "Does there exist a one-sided infinite word over a five-letter ordered alphabet whose adjacent length-$h$ factors have distinct ordered Cartesian-tree shapes at every starting index and for every $h\\ge 3$?\n\n$$\n\\exists w:\\mathbb{N}\\to\\Sigma_5,\\quad\n\\forall i,h\\in\\mathbb{N},\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne \\operatorname{CT}(w[i+h..i+2h)).\n$$",
+      "title": "Infinite quinary words avoiding Cartesian-tree squares of half-length at least three"
+    },
+    "zh": {
+      "contribution": "Lean 将五元无穷词的存在性写成相邻等长因子的有序树形不等，并明确半长三也在约束内。构造笛卡尔树时取最左的最小值为根。",
+      "credit": "Hiroki Shibata、Takuya Mieno、Dominik Köppl 和 Shunsuke Inenaga 在表 1 将此格标为开放。Sung Gwan Park、Amihood Amir、Gad M. Landau 和 Kunsoo Park 在 CPM 2019 提出笛卡尔树匹配。",
+      "motivation": "这道题问五个有序字母是否足以构造一个单侧无穷词，在每一个位置避开所有总长至少为六的笛卡尔树平方。",
+      "statement": "在五元有序字母表上，是否存在一个单侧无穷词，使得从任意起点出发，对每个 $h\\ge 3$，两个相邻的长度为 $h$ 的因子都有不同的有序笛卡尔树形状？\n\n$$\n\\exists w:\\mathbb{N}\\to\\Sigma_5,\\quad\n\\forall i,h\\in\\mathbb{N},\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne \\operatorname{CT}(w[i+h..i+2h)).\n$$",
+      "title": "五元字母表上避免半长至少为三的笛卡尔树平方的无穷词"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091512-0678-ShibataCTSquareFreeSigma5Half3",
+  "review_scope": {
+    "boundary_cases": "Index zero and half-length three are included. The empty list yields the empty tree. Tied minima select the leftmost occurrence. The suffix begins strictly after the root.",
+    "correspondence": {
+      "conclusion": "There exists a single one-sided infinite word such that the two adjacent factors have different Cartesian shapes at every start and every allowed half-length.",
+      "correspondence": "Nat → Fin 5 represents the word. List.ofFn selects the letters at the prescribed offsets, shapeAux implements the tree construction, and wishpool_target_prop exposes the existential formula with universal window conditions.",
+      "definitions": "A finite window is a list of the letters in a half-open interval. The Cartesian shape is an unlabelled ordered binary tree whose root is the first minimum of the factor and whose children come from the two sides of that root.",
+      "hypotheses": "The word uses a linearly ordered alphabet of size five. Every start is permitted and avoidance is required when the common half-length is at least three.",
+      "reviewer": "site-review-psxaq0oWn9VIfVjpqfx_pu0bzL57uwxm8Rv1zld2zxY",
+      "scope": "This review covers the open five-letter cell at threshold three. Smaller alphabets at the same threshold imply it through increasing inclusions. The cited binary theorem at threshold four supplies avoidance beginning one half-length later.",
+      "source_statement": "Table 1, p. 2, marks the Cartesian-tree case at alphabet size five and threshold three as open. Section 2, p. 3, identifies the total-length cutoff and p. 11, Table 2, records a conditional prediction."
+    },
+    "dependencies": "The target uses Mathlib and its local word, factor and tree definitions. The literature anchors are Table 1, Section 2, Table 2 and the Park et al. definition cited in reference [8].",
+    "domains": "Positions and half-lengths are zero-based natural numbers. Letters are the five elements of Fin 5 in their usual order, and shapes are finite rooted ordered binary trees.",
+    "nonvacuity": "Nat → Fin 5 has inhabitants and every start has admissible half-lengths. A constant word fails because both factors in every admitted window have identical shapes.",
+    "preparer": "site-publication-ab15ec50c708422c2f7291b84931d6819e7b3564",
+    "reviewer": "site-review-psxaq0oWn9VIfVjpqfx_pu0bzL57uwxm8Rv1zld2zxY",
+    "source_sha256": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a",
+    "target_digest": "0127f253f6bbb339a0ee5b679ea9d46ce7d66468275119580a1b49eac52abedc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiroki Shibata",
+      "Takuya Mieno",
+      "Dominik Köppl",
+      "Shunsuke Inenaga"
+    ],
+    "locator": "arXiv:2607.00674v2, p. 2, Table 1, Cartesian-Tree Equivalence, row σ=5, column ℓ=3. See also §2 on p. 3 and the corresponding entry in Table 2 on p. 11.",
+    "path": "README.md",
+    "prior_credit": "Shibata, Mieno, Köppl, and Inenaga explicitly mark the quinary case open in Table 1. Table 2 marks ternary infinitude at the same threshold as an experimental conjecture and uses a dash for the quinary case. Park, Amir, Landau, and Park introduced Cartesian-tree matching in CPM 2019.",
+    "revision": "ab15ec50c708422c2f7291b84931d6819e7b3564",
+    "sha256": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a"
+  },
+  "source_digest": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a",
+  "sources": {
+    "README.md": {
+      "sha256": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A rooted ordered binary tree with no letter labels.\n不带字母标签的有根有序二叉树。 -/\ninductive ShibataCTSquareFreeSigma5Half3_Shape where\n  | empty\n  | node (left right : ShibataCTSquareFreeSigma5Half3_Shape)\n\nprivate def ShibataCTSquareFreeSigma5Half3_shapeAux : Nat → List (Fin 5) → ShibataCTSquareFreeSigma5Half3_Shape\n  | 0, _ => .empty\n  | Nat.succ _, [] => .empty\n  | Nat.succ fuel, first :: rest =>\n      let word := first :: rest\n      let root := word.idxOf (rest.foldl min first)\n      .node (ShibataCTSquareFreeSigma5Half3_shapeAux fuel (word.take root))\n        (ShibataCTSquareFreeSigma5Half3_shapeAux fuel (word.drop (root + 1)))\n\n/-- The first occurrence of the minimum is the root. Each recursive call\nuses one unit of fuel, and both sublists are strictly shorter.\n取最左的最小值为根。每次递归消耗一单位计数，且两个子列表都严格变短。 -/\ndef ShibataCTSquareFreeSigma5Half3_shape (word : List (Fin 5)) : ShibataCTSquareFreeSigma5Half3_Shape :=\n  ShibataCTSquareFreeSigma5Half3_shapeAux word.length word\n\ndef ShibataCTSquareFreeSigma5Half3_factor (w : Nat → Fin 5) (i h : Nat) : List (Fin 5) :=\n  List.ofFn (fun j : Fin h => w (i + j.val))\n\n/-- The author-marked open case for five letters and all half-lengths at least three.\n原表标为开放的五元情形，量化所有至少为三的半长。 -/\ndef ShibataCTSquareFreeSigma5Half3_target : Prop :=\n  ∃ w : Nat → Fin 5,\n    ∀ i h : Nat, 3 ≤ h →\n      ShibataCTSquareFreeSigma5Half3_shape (ShibataCTSquareFreeSigma5Half3_factor w i h) ≠ ShibataCTSquareFreeSigma5Half3_shape (ShibataCTSquareFreeSigma5Half3_factor w (i + h) h)\n\ndef wishpool_target_prop : Prop :=\n  ShibataCTSquareFreeSigma5Half3_target\n",
+    "state": "preparing",
+    "target_digest": "0127f253f6bbb339a0ee5b679ea9d46ce7d66468275119580a1b49eac52abedc"
+  },
+  "target_id": "proposition"
+}
