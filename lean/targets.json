@@ -24,6 +24,30 @@
           "value": "肯定答案将确立五个有序字母足以在同一无穷词中避开所有总长至少为六的笛卡尔树平方。同一阈值下的三元猜测可推出本格，因为严格递增的字母嵌入保留每个因子最左最小值的位置，从而保留其树形。直接构造五元无穷词也能解决本格。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero and half-length three are included. The empty list yields the empty tree. Tied minima select the leftmost occurrence. The suffix begins strictly after the root.",
+        "correspondence": {
+          "conclusion": "There exists a single one-sided infinite word such that the two adjacent factors have different Cartesian shapes at every start and every allowed half-length.",
+          "correspondence": "Nat → Fin 5 represents the word. List.ofFn selects the letters at the prescribed offsets, shapeAux implements the tree construction, and wishpool_target_prop exposes the existential formula with universal window conditions.",
+          "definitions": "A finite window is a list of the letters in a half-open interval. The Cartesian shape is an unlabelled ordered binary tree whose root is the first minimum of the factor and whose children come from the two sides of that root.",
+          "hypotheses": "The word uses a linearly ordered alphabet of size five. Every start is permitted and avoidance is required when the common half-length is at least three.",
+          "reviewer": "site-review-psxaq0oWn9VIfVjpqfx_pu0bzL57uwxm8Rv1zld2zxY",
+          "scope": "This review covers the open five-letter cell at threshold three. Smaller alphabets at the same threshold imply it through increasing inclusions. The cited binary theorem at threshold four supplies avoidance beginning one half-length later.",
+          "source_statement": "Table 1, p. 2, marks the Cartesian-tree case at alphabet size five and threshold three as open. Section 2, p. 3, identifies the total-length cutoff and p. 11, Table 2, records a conditional prediction."
+        },
+        "dependencies": "The target uses Mathlib and its local word, factor and tree definitions. The literature anchors are Table 1, Section 2, Table 2 and the Park et al. definition cited in reference [8].",
+        "domains": "Positions and half-lengths are zero-based natural numbers. Letters are the five elements of Fin 5 in their usual order, and shapes are finite rooted ordered binary trees.",
+        "evidence": {
+          "audit_sha256": "a021ac6faca99d85339a52a50ce6fe7641ec89ee051bf92eeecd4dba36cdad59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98a9535f261a2d8629ee578f8ca6b06793de7def1a451151bee0319ad0e3e5f4"
+        },
+        "nonvacuity": "Nat → Fin 5 has inhabitants and every start has admissible half-lengths. A constant word fails because both factors in every admitted window have identical shapes.",
+        "preparer": "site-publication-ab15ec50c708422c2f7291b84931d6819e7b3564",
+        "reviewer": "site-review-psxaq0oWn9VIfVjpqfx_pu0bzL57uwxm8Rv1zld2zxY",
+        "source_sha256": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a",
+        "target_digest": "0127f253f6bbb339a0ee5b679ea9d46ce7d66468275119580a1b49eac52abedc"
+      },
       "source": {
         "authors": [
           "Hiroki Shibata",
@@ -37,7 +61,7 @@
         "revision": "ab15ec50c708422c2f7291b84931d6819e7b3564",
         "sha256": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0127f253f6bbb339a0ee5b679ea9d46ce7d66468275119580a1b49eac52abedc"
     }
   }
