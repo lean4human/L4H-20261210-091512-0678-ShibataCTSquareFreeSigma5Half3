@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091512-0678-ShibataCTSquareFreeSigma5Half3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a one-sided infinite word over a five-letter ordered alphabet whose adjacent length-$h$ factors have distinct ordered Cartesian-tree shapes at every starting index and for every $h\\ge 3$?\n\n$$\n\\exists w:\\mathbb{N}\\to\\Sigma_5,\\quad\n\\forall i,h\\in\\mathbb{N},\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne \\operatorname{CT}(w[i+h..i+2h)).\n$$",
+          "title": "Infinite quinary words avoiding Cartesian-tree squares of half-length at least three",
+          "value": "A positive answer would establish that five ordered letters suffice to avoid every Cartesian-tree square of total length at least six in a single infinite word. The ternary conjecture at the same threshold implies this case, since a strictly increasing alphabet embedding preserves the leftmost minimum of each factor and hence its tree shape. A direct construction over five letters would also settle this case."
+        },
+        "zh": {
+          "statement": "在五元有序字母表上，是否存在一个单侧无穷词，使得从任意起点出发，对每个 $h\\ge 3$，两个相邻的长度为 $h$ 的因子都有不同的有序笛卡尔树形状？\n\n$$\n\\exists w:\\mathbb{N}\\to\\Sigma_5,\\quad\n\\forall i,h\\in\\mathbb{N},\\quad h\\ge 3\\ \\Longrightarrow\\\n\\operatorname{CT}(w[i..i+h))\\ne \\operatorname{CT}(w[i+h..i+2h)).\n$$",
+          "title": "五元字母表上避免半长至少为三的笛卡尔树平方的无穷词",
+          "value": "肯定答案将确立五个有序字母足以在同一无穷词中避开所有总长至少为六的笛卡尔树平方。同一阈值下的三元猜测可推出本格，因为严格递增的字母嵌入保留每个因子最左最小值的位置，从而保留其树形。直接构造五元无穷词也能解决本格。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hiroki Shibata",
+          "Takuya Mieno",
+          "Dominik Köppl",
+          "Shunsuke Inenaga"
+        ],
+        "locator": "arXiv:2607.00674v2, p. 2, Table 1, Cartesian-Tree Equivalence, row σ=5, column ℓ=3. See also §2 on p. 3 and the corresponding entry in Table 2 on p. 11.",
+        "path": "README.md",
+        "prior_credit": "Shibata, Mieno, Köppl, and Inenaga explicitly mark the quinary case open in Table 1. Table 2 marks ternary infinitude at the same threshold as an experimental conjecture and uses a dash for the quinary case. Park, Amir, Landau, and Park introduced Cartesian-tree matching in CPM 2019.",
+        "revision": "ab15ec50c708422c2f7291b84931d6819e7b3564",
+        "sha256": "54dbeab0c358e831460f41b0c8f2412699283e5837cc31e4a909caa82e5ba89a"
+      },
+      "state": "preparing",
+      "target_digest": "0127f253f6bbb339a0ee5b679ea9d46ce7d66468275119580a1b49eac52abedc"
+    }
+  }
 }
